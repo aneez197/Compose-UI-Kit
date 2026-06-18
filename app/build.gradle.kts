@@ -49,6 +49,11 @@ dependencies {
     implementation(project(":feature-dashboard"))
     implementation(project(":feature-components"))
     implementation(project(":feature-charts"))
+    implementation(project(":feature-charts-showcase"))
+    implementation(project(":feature-bottomsheets-showcase"))
+    implementation(project(":feature-material3-showcase"))
+    implementation(project(":feature-dialogs-showcase"))
+    implementation(project(":feature-navigation-showcase"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

@@ -13,9 +13,14 @@
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/core-ui" />
             <option value="$PROJECT_DIR$/feature-auth" />
+            <option value="$PROJECT_DIR$/feature-bottomsheets-showcase" />
             <option value="$PROJECT_DIR$/feature-charts" />
+            <option value="$PROJECT_DIR$/feature-charts-showcase" />
             <option value="$PROJECT_DIR$/feature-components" />
             <option value="$PROJECT_DIR$/feature-dashboard" />
+            <option value="$PROJECT_DIR$/feature-dialogs-showcase" />
+            <option value="$PROJECT_DIR$/feature-material3-showcase" />
+            <option value="$PROJECT_DIR$/feature-navigation-showcase" />
             <option value="$PROJECT_DIR$/feature-profile" />
           </set>
         </option>

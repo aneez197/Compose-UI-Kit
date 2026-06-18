@@ -15,10 +15,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.composeuikit.app.ui.DashboardsHubScreen
+import com.composeuikit.app.ui.HomeScreen
 import com.composeuikit.coreui.components.navigation.AppBottomNavigation
 import com.composeuikit.coreui.components.navigation.BottomNavItem
 import com.composeuikit.coreui.components.navigation.animatedComposable
 import com.composeuikit.feature.auth.authGraph
+import com.composeuikit.feature.bottomsheetsshowcase.bottomSheetsShowcaseGraph
+import com.composeuikit.feature.chartsshowcase.chartsShowcaseGraph
 import com.composeuikit.feature.components.ComponentsShowcaseScreen
 import com.composeuikit.feature.dashboard.AnalyticsDashboardScreen
 import com.composeuikit.feature.dashboard.BankingScreen
@@ -31,11 +35,13 @@ import com.composeuikit.feature.dashboard.FoodDeliveryScreen
 import com.composeuikit.feature.dashboard.MusicPlayerScreen
 import com.composeuikit.feature.dashboard.NotificationsScreen
 import com.composeuikit.feature.dashboard.TravelScreen
+import com.composeuikit.feature.dialogsshowcase.dialogsShowcaseGraph
+import com.composeuikit.feature.material3showcase.material3ShowcaseGraph
+import com.composeuikit.feature.navigationshowcase.navigationShowcaseGraph
 import com.composeuikit.feature.profile.ActivityScreen
 import com.composeuikit.feature.profile.EditProfileScreen
 import com.composeuikit.feature.profile.SettingsScreen
 import com.composeuikit.feature.profile.UserProfileScreen
-import com.composeuikit.app.ui.HomeScreen
 
 @Composable
 fun AppNavigation() {
@@ -43,7 +49,19 @@ fun AppNavigation() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route ?: AppRoutes.AUTH
     val showBottomBar = currentRoute.startsWith("main/") &&
-        currentRoute !in listOf(AppRoutes.EDIT_PROFILE, AppRoutes.SETTINGS, AppRoutes.ACTIVITY)
+        !currentRoute.startsWith("main/dashboard/") &&
+        !currentRoute.startsWith("main/notifications") &&
+        currentRoute !in listOf(
+            AppRoutes.EDIT_PROFILE,
+            AppRoutes.SETTINGS,
+            AppRoutes.ACTIVITY,
+            AppRoutes.CHAT,
+            AppRoutes.MUSIC,
+            AppRoutes.FOOD,
+            AppRoutes.TRAVEL,
+            AppRoutes.CRYPTO,
+            AppRoutes.BANKING,
+        )
 
     NavHost(navController = navController, startDestination = AppRoutes.AUTH) {
         authGraph(navController) {
@@ -56,9 +74,7 @@ fun AppNavigation() {
             MainScaffold(navController, showBottomBar, currentRoute) { HomeScreen(navController) }
         }
         composable(AppRoutes.DASHBOARDS) {
-            MainScaffold(navController, showBottomBar, currentRoute) {
-                com.composeuikit.app.ui.DashboardsHubScreen(navController)
-            }
+            MainScaffold(navController, showBottomBar, currentRoute) { DashboardsHubScreen(navController) }
         }
         composable(AppRoutes.COMPONENTS) {
             MainScaffold(navController, showBottomBar, currentRoute) { ComponentsShowcaseScreen() }
@@ -85,15 +101,16 @@ fun AppNavigation() {
         animatedComposable(AppRoutes.CRYPTO) { CryptoScreen() }
         animatedComposable(AppRoutes.BANKING) { BankingScreen() }
 
-        composable(AppRoutes.EDIT_PROFILE) {
-            EditProfileScreen(onBack = { navController.popBackStack() })
-        }
-        composable(AppRoutes.SETTINGS) {
-            SettingsScreen(onBack = { navController.popBackStack() })
-        }
-        composable(AppRoutes.ACTIVITY) {
-            ActivityScreen(onBack = { navController.popBackStack() })
-        }
+        composable(AppRoutes.EDIT_PROFILE) { EditProfileScreen(onBack = { navController.popBackStack() }) }
+        composable(AppRoutes.SETTINGS) { SettingsScreen(onBack = { navController.popBackStack() }) }
+        composable(AppRoutes.ACTIVITY) { ActivityScreen(onBack = { navController.popBackStack() }) }
+
+        // V2 Showcase graphs
+        chartsShowcaseGraph(navController)
+        bottomSheetsShowcaseGraph(navController)
+        material3ShowcaseGraph(navController)
+        dialogsShowcaseGraph(navController)
+        navigationShowcaseGraph(navController)
     }
 }
 

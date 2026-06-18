@@ -1,11 +1,7 @@
-# Compose-UI-Kit
+# Compose-UI-Kit Showcase
 
 <p align="center">
-  <img src="docs/assets/banner.png" alt="Compose UI Kit Banner" width="800"/>
-</p>
-
-<p align="center">
-  <strong>A premium Jetpack Compose UI component library and screen showcase for modern Android applications.</strong>
+  <strong>A premium Jetpack Compose UI component library, Material 3 catalog, and interactive showcase for modern Android applications.</strong>
 </p>
 
 <p align="center">
@@ -15,98 +11,101 @@
   <img src="https://img.shields.io/badge/Material%203-Enabled-6750A4" alt="Material 3"/>
   <img src="https://img.shields.io/badge/Min%20SDK-24-green" alt="Min SDK"/>
   <img src="https://img.shields.io/badge/Architecture-MVVM%20%2B%20Clean-orange" alt="Architecture"/>
+  <img src="https://img.shields.io/badge/Showcase%20Screens-100%2B-brightgreen" alt="Screens"/>
 </p>
 
 ---
 
-## ✨ Features
+## Compose UI Kit V2
 
-| Category | Highlights |
-|----------|------------|
-| **Design System** | Typography, spacing, elevation, shapes, gradients, dynamic color |
-| **Components** | 40+ polished composables — buttons, fields, cards, loaders, sheets, dialogs |
-| **Screens** | Auth flow, profiles, 4 dashboards, chat, banking, crypto, food delivery & more |
-| **Charts** | Animated line, bar, pie charts with Canvas APIs |
-| **Architecture** | Multi-module, MVVM, Hilt DI, StateFlow, fake repositories |
-| **Quality** | Detekt, Ktlint, Compose UI tests, GitHub Actions CI |
-| **Theming** | Light/Dark mode, Material You dynamic color, responsive layouts |
-| **Accessibility** | Semantic descriptions, proper touch targets, readable contrast |
+V2 transforms the project into a **complete Jetpack Compose Showcase Repository** — a one-stop reference for Material 3, charts, dialogs, bottom sheets, and navigation patterns used by professional Android teams.
+
+### Showcase Inventory
+
+| Category | Count | Module |
+|----------|------:|--------|
+| Reusable Components | 40+ | `:core-ui` |
+| Chart Screens | 31 | `:feature-charts-showcase` |
+| Chart Dashboards | 4 | `:feature-charts-showcase` |
+| Material 3 Demos | 18+ | `:feature-material3-showcase` |
+| Dialog Variations | 14 | `:feature-dialogs-showcase` |
+| Bottom Sheet Types | 11 | `:feature-bottomsheets-showcase` |
+| Navigation Patterns | 5 | `:feature-navigation-showcase` |
+| Auth & Profile Screens | 10 | `:feature-auth`, `:feature-profile` |
+| Premium App Screens | 11+ | `:feature-dashboard` |
+
+| Chart Types | Variations |
+|-------------|------------|
+| Bar Charts | Vertical, Horizontal, Grouped, Stacked, Rounded, Animated, Gradient |
+| Pie Charts | Basic, Animated, Donut, Interactive, Gradient, Revenue |
+| Line Charts | Single, Multi, Curved, Animated, Stock, Weather |
+| Area Charts | Basic, Gradient, Multi, Animated |
+| Column Charts | Basic, Multi, Animated, Rounded |
+
+| Dialog Types | Variations |
+|--------------|------------|
+| Standard | Success, Error, Warning, Info |
+| Advanced | Delete, Exit, Logout, Payment, Rating, Feedback |
+| Custom | Glassmorphism, Animated, Lottie, Full Screen |
+
+| Bottom Sheet Types | Variations |
+|--------------------|------------|
+| Modal | Confirmation, Action, Profile, Filter, Sort |
+| Persistent | Music Player, Shopping Cart, Chat Actions |
+| Draggable | Maps Style, Delivery Tracking, Ride Booking |
 
 ---
 
-## 📸 Screenshots
-
-> Replace placeholders with your own captures after running the app.
-
-<p align="center">
-  <img src="docs/assets/screenshots/home.png" alt="Home Screen" width="200"/>
-  <img src="docs/assets/screenshots/dashboard.png" alt="Dashboard" width="200"/>
-  <img src="docs/assets/screenshots/components.png" alt="Components" width="200"/>
-  <img src="docs/assets/screenshots/auth.png" alt="Auth" width="200"/>
-</p>
-
-### GIF Demos
-
-| Splash & Onboarding | Finance Dashboard | Component Library |
-|---------------------|-------------------|-------------------|
-| `docs/assets/gifs/splash.gif` | `docs/assets/gifs/finance.gif` | `docs/assets/gifs/components.gif` |
-
----
-
-## 🏗 Architecture
+## Architecture
 
 ```
 Compose-UI-Kit/
-├── app/                    # Application shell, navigation, Hilt entry point
-├── core/                   # Domain models, fake repos, Room demo, DI modules
-├── core-ui/                # Design system + reusable composables
-├── feature-auth/           # Splash, onboarding, login, register, OTP
-├── feature-profile/        # Profile, edit, settings, activity
-├── feature-dashboard/      # Dashboard & showcase screens
-├── feature-components/     # Component library showcase
-└── feature-charts/         # Canvas-based chart components
+├── app/                           # Shell, navigation, Hilt entry
+├── core/                          # Domain, repos, Room demo, DI
+├── core-ui/                       # Design system + reusable components
+├── feature-auth/                  # Auth flow screens
+├── feature-profile/               # Profile & settings
+├── feature-dashboard/             # Premium app screens
+├── feature-components/            # Component library showcase
+├── feature-charts/                # Base chart primitives
+├── feature-charts-showcase/       # 📊 Full chart catalog (V2)
+├── feature-bottomsheets-showcase/ # 📋 Bottom sheet catalog (V2)
+├── feature-material3-showcase/      # 🎨 Material 3 catalog (V2)
+├── feature-dialogs-showcase/      # 💬 Dialog catalog (V2)
+└── feature-navigation-showcase/   # 🧭 Navigation patterns (V2)
 ```
 
 ```mermaid
 graph TB
-    subgraph Presentation
+    subgraph App
         APP[app]
+    end
+    subgraph Showcases V2
+        CS[feature-charts-showcase]
+        BS[feature-bottomsheets-showcase]
+        M3[feature-material3-showcase]
+        DL[feature-dialogs-showcase]
+        NV[feature-navigation-showcase]
+    end
+    subgraph Features
         FA[feature-auth]
-        FP[feature-profile]
         FD[feature-dashboard]
         FC[feature-components]
-        FCH[feature-charts]
     end
-    subgraph UI
+    subgraph Foundation
         CUI[core-ui]
-    end
-    subgraph Domain
         CORE[core]
     end
-    APP --> FA & FP & FD & FC
-    FA & FP & FD & FC & FCH --> CUI
-    FA & FP & FD --> CORE
-    FCH --> CUI & CORE
-    CUI --> CORE
+    APP --> Showcases V2 & Features
+    Showcases V2 --> CUI --> CORE
+    Features --> CUI
 ```
 
-### Tech Stack
-
-- **Kotlin** · **Jetpack Compose** · **Material 3** · **Compose BOM**
-- **Navigation Compose** · **Hilt** · **Coroutines** · **StateFlow**
-- **Coil 3** · **Lottie** · **Room** (demo) · **DataStore-ready**
+Each showcase module exposes a `NavGraphBuilder` extension (`chartsShowcaseGraph`, `material3ShowcaseGraph`, etc.) composed into the app `NavHost`.
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Android Studio Ladybug (2024.2.1) or newer
-- JDK 17+
-- Android SDK 36
-
-### Installation
+## Getting Started
 
 ```bash
 git clone https://github.com/yourusername/Compose-UI-Kit.git
@@ -114,135 +113,99 @@ cd Compose-UI-Kit
 ./gradlew assembleDebug
 ```
 
-Open in Android Studio → Run `:app` on an emulator or device (API 24+).
+Open in Android Studio → Run `:app` on API 24+.
 
-### Dependency Setup
+### Explore the Showcase
 
-To use components in your own project, publish modules locally:
+After auth/onboarding, the **Showcase Home** landing page provides access to:
 
-```bash
-./gradlew :core-ui:publishToMavenLocal
-```
-
-Then add to your `build.gradle.kts`:
-
-```kotlin
-dependencies {
-    implementation("com.composeuikit:core-ui:1.0.0")
-}
-```
+- **Charts** — 31 individual chart screens with 5 color palettes
+- **Material 3** — TopAppBars, FABs, NavigationBar, theme tokens
+- **Dialogs** — 14 dialog variations with glass & animation effects
+- **Bottom Sheets** — Modal, persistent & draggable patterns
+- **Navigation** — Nested graphs, drawer, multi-module routing
+- **Components** — 40+ reusable composables
 
 ---
 
-## 📦 Module Overview
-
-### `:core-ui` — Design System
-
-```kotlin
-AppTheme(darkTheme = isSystemInDarkTheme(), dynamicColor = true) {
-    PrimaryButton("Get Started", onClick = { })
-    StatsCard("Revenue", "$12,400", change = 15.3f)
-    GlassmorphismCard { /* content */ }
-}
-```
-
-**Theme files:** `AppTheme.kt` · `Color.kt` · `Type.kt` · `Shapes.kt` · `Dimens.kt` · `Gradients.kt`
-
-### `:feature-auth` — Authentication Flow
-
-Complete auth journey with MVVM:
-
-- Splash → Onboarding → Login → Register → Forgot Password → OTP
-
-### `:feature-charts` — Data Visualization
-
-```kotlin
-LineChart(data = chartPoints, animate = true)
-BarChart(data = chartPoints)
-PieChartWithLegend(data = segments)
-AnimatedStatistic(label = "Users", targetValue = 12840)
-```
-
----
-
-## 🧩 Component Catalog
+## Component Gallery
 
 <details>
-<summary><strong>Buttons</strong></summary>
+<summary><strong>Buttons & Inputs</strong></summary>
 
-- `PrimaryButton` · `SecondaryButton` · `GradientButton` · `LoadingButton`
-- `AppIconButton` · `SocialLoginButton` · `OutlineButton` · `AnimatedButton`
-
-</details>
-
-<details>
-<summary><strong>Text Fields</strong></summary>
-
-- `SearchField` · `PasswordField` · `OtpField` · `ValidationField` · `ExpandableField`
+`PrimaryButton` · `GradientButton` · `LoadingButton` · `AnimatedButton` · `SearchField` · `PasswordField` · `OtpField` · `ValidationField`
 
 </details>
 
 <details>
 <summary><strong>Cards & Effects</strong></summary>
 
-- `ProfileCard` · `StatsCard` · `GlassmorphismCard` · `DashboardCard` · `ProductCard`
-- `NeumorphismCard` · Animated gradients · Shimmer loading
+`StatsCard` · `GlassmorphismCard` · `NeumorphismCard` · `DashboardCard` · `ProductCard` · Shimmer · Skeleton loaders
 
 </details>
 
 <details>
-<summary><strong>Navigation & Lists</strong></summary>
+<summary><strong>Charts (Canvas API)</strong></summary>
 
-- `AppBottomNavigation` · `AnimatedTabLayout` · `ExpandableListItem`
-- `SwipeActionListItem` · `ProductGrid` · `ChatList`
+Animated bar/line/pie/area charts with Material You, Finance, Neon, Ocean & Sunset palettes. Tap-to-select tooltips on line charts.
 
 </details>
 
 ---
 
-## 🧪 Testing
+## Tech Stack
+
+Kotlin · Jetpack Compose · Material 3 · Compose BOM · Navigation Compose · Hilt · Coroutines · StateFlow · Coil · Lottie · Room · Detekt · Ktlint · GitHub Actions CI
+
+---
+
+## Screenshots & GIFs
+
+> Add captures to `docs/assets/` after running the app.
+
+| Home | Charts | Material 3 | Dialogs |
+|------|--------|------------|---------|
+| `docs/assets/screenshots/home.png` | `docs/assets/screenshots/charts.png` | `docs/assets/screenshots/material3.png` | `docs/assets/screenshots/dialogs.png` |
+
+| GIF: Splash | GIF: Chart Animation | GIF: Bottom Sheet |
+|-------------|---------------------|-------------------|
+| `docs/assets/gifs/splash.gif` | `docs/assets/gifs/charts.gif` | `docs/assets/gifs/sheet.gif` |
+
+---
+
+## Testing & Quality
 
 ```bash
-# Unit tests
-./gradlew test
-
-# Compose UI tests
-./gradlew connectedAndroidTest
-
-# Static analysis
-./gradlew detekt ktlintCheck
+./gradlew test                    # Unit tests
+./gradlew connectedAndroidTest    # Compose UI tests
+./gradlew detekt ktlintCheck      # Static analysis
+./gradlew assembleDebug           # Build
 ```
 
 ---
 
-## 🗺 Roadmap
+## Roadmap
 
-- [ ] Publish `:core-ui` to Maven Central
-- [ ] Add Compose Multiplatform shared components
-- [ ] Widget samples (Glance)
-- [ ] Screenshot testing with Paparazzi
-- [ ] Storybook-style interactive catalog
-- [ ] Figma design kit export
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-1. Fork the repo
-2. Create your feature branch
-3. Run `./gradlew detekt ktlintCheck test assembleDebug`
-4. Submit a pull request
+- [ ] Maven Central publish for `:core-ui`
+- [ ] Paparazzi screenshot tests
+- [ ] Compose Multiplatform shared components
+- [ ] Interactive Storybook-style catalog
+- [ ] Figma design kit
 
 ---
 
-## 📄 License
+## Contributing
 
-This project is licensed under the [MIT License](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for new showcase screens and components.
+
+---
+
+## License
+
+[MIT License](LICENSE)
 
 ---
 
 <p align="center">
-  Built with ❤️ using Jetpack Compose · Designed for teams who ship beautiful Android apps
+  Built with Jetpack Compose · Designed as a Material 3 learning hub & recruiter portfolio showcase
 </p>

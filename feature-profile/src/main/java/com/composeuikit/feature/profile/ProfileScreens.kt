@@ -160,6 +160,6 @@ fun ActivityScreen(onBack: () -> Unit) {
 @Composable
 private fun ProfilePreview() {
     PreviewScreen {
-        ProfileCard("Alexandra Chen", "alex@email.com", SampleDataGenerator.currentUser.avatarUrl)
+        ProfileCard("Aneez A", "aneez197@email.com", SampleDataGenerator.currentUser.avatarUrl)
     }
 }

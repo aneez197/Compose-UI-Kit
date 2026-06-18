@@ -1,0 +1,9 @@
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-pngs-0 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/generated/res/pngs/debug
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-updated_navigation_xml-1 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/generated/updated_navigation_xml/debug
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-mergeDebugResources-2 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-mergeDebugResources-3 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-debug-4 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/intermediates/merged_res/debug/mergeDebugResources
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-debug-5 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/build/intermediates/packaged_res/debug/packageDebugResources
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-debug-6 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/src/debug/res
+com.composeuikit.feature.navigationshowcase.feature-navigation-showcase-main-7 /Users/aneez/AndroidStudioProjects/ComposeUIKit/feature-navigation-showcase/src/main/res
+gradleHome-0 /private/var/folders/02/hc5qnm2x3z7_83b3g9_16k900000gn/T/cursor-sandbox-cache/a206183b2bfef12b3f652ad509027889/gradle
